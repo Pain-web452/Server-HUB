@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Hub Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #183a28 0%, #1a120b 50%, #0d0d0d 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 15px;
+            color: #ffffff;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 450px;
+            margin-bottom: 14px;
+        }
+
+        .btn-green-top {
+            background: linear-gradient(135deg, #27d980, #169c58);
+            color: #062413;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 12px 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+            box-shadow: 0 0 12px rgba(39, 217, 128, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-green-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(39, 217, 128, 0.7);
+        }
+
+        .btn-yellow {
+            background: linear-gradient(135deg, #f7b71d, #d9820b);
+            color: #1f1400;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: 0 0 15px rgba(247, 183, 29, 0.45);
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .btn-yellow.wide {
+            width: 92%;
+            max-width: 400px;
+        }
+
+        .btn-yellow:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-admin {
+            background: rgba(14, 33, 22, 0.9);
+            border: 1px solid #2d6a4f;
+            color: #d8f3dc;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transition: 0.2s;
+        }
+
+        .btn-admin:hover {
+            border-color: #52b788;
+            background: rgba(25, 55, 38, 0.95);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #27d980;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #27d980;
+        }
+
+        .hub-container {
+            width: 100%;
+            max-width: 440px;
+            margin-top: 15px;
+            background: linear-gradient(180deg, rgba(16, 46, 31, 0.92) 0%, rgba(12, 26, 19, 0.95) 100%);
+            border: 1.5px solid #e09f3e;
+            border-radius: 22px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(224, 159, 62, 0.25), inset 0 0 20px rgba(39, 217, 128, 0.1);
+        }
+
+        .owner-title {
+            color: #f9c74f;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-shadow: 0 0 10px rgba(249, 199, 79, 0.3);
+        }
+
+        .subtitle {
+            color: #b7e4c7;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .dash-card {
+            display: block;
+            width: 100%;
+            padding: 17px 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+
+        .dash-card.green {
+            background: linear-gradient(135deg, #1ea866, #117a48);
+            color: #ffffff;
+            border: 1px solid #40e090;
+            box-shadow: 0 4px 15px rgba(30, 168, 102, 0.35);
+        }
+
+        .dash-card.orange {
+            background: linear-gradient(135deg, #f39c12, #c87405);
+            color: #1a1100;
+            border: 1px solid #ffd166;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.35);
+        }
+
+        .dash-card:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+        }
+
+        .dash-admin-bottom {
+            width: 100%;
+            padding: 15px;
+            margin-top: 4px;
+            margin-bottom: 0;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="/" class="btn-green-top">HOME HUB</a>
+        <a href="/convo" class="btn-green-top">CONVO SERVER</a>
+        <a href="/post" class="btn-green-top">POST SERVER</a>
+    </div>
+
+    <a href="/token-checker" class="btn-yellow">TOKEN CHECKER</a>
+    <a href="/cookie-server" class="btn-yellow wide">COOKIE SERVER (CONVO & TOOLS)</a>
+
+    <a href="/admin/cookie" class="btn-admin">
+        COOKIE ADMIN PANEL <span class="status-dot"></span>
+    </a>
+    <a href="/admin/token" class="btn-admin">
+        TOKEN CHECKER ADMIN PANEL <span class="status-dot"></span>
+    </a>
+    <a href="/admin/convo" class="btn-admin">
+        CONVO SERVER ADMIN PANEL <span class="status-dot"></span>
+    </a>
+
+    <div class="hub-container">
+        <div class="owner-title">OWNER: YOUR NAME</div>
+        <div class="subtitle">Select Dedicated Server Dashboard</div>
+
+        <a href="/convo" class="dash-card green">
+            TOKEN CONVO SERVER DASHBOARD
+        </a>
+
+        <a href="/cookie-server" class="dash-card orange">
+            COOKIE CONVO SERVER DASHBOARD
+        </a>
+
+        <a href="/post" class="dash-card green">
+            TOKEN POST COMMENT DASHBOARD
+        </a>
+
+        <a href="/cookie-post" class="dash-card orange">
+            COOKIE POST COMMENTER DASHBOARD
+        </a>
+
+        <a href="/cookie-uid" class="dash-card green">
+            COOKIE UID & GROUP EXTRACTOR
+        </a>
+
+        <a href="/group-lock" class="dash-card orange">
+            COOKIE GROUP NAME & NICKNAME LOCK
+        </a>
+
+        <a href="/token-checker" class="dash-card green">
+            LIVE TOKEN CHECKER DASHBOARD
+        </a>
+
+        <a href="/admin/all" class="btn-admin dash-admin-bottom">
+            MASTER ADMIN CONTROL PANEL <span class="status-dot"></span>
+        </a>
+    </div>
+
+</body>
+</html>
