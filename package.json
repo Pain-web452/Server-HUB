@@ -1,28 +1,27 @@
 {
-  "name": "raffay-multi-cookie-convo",
+  "name": "nonstop-bot",
   "version": "1.0.0",
-  "main": "server.js",
+  "description": "Facebook Non-Stop Message Bot with Multi-Cookie Rotation",
+  "main": "index.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "fca-mafiya": "latest",
+    "fs": "0.0.1-security",
+    "path": "^0.12.7"
+  },
+  "engines": {
+    "node": ">=14.0.0"
   },
   "keywords": [
     "facebook",
-    "ws3-fca",
-    "multi-cookie",
+    "bot",
     "messenger",
-    "express",
-    "websocket"
+    "automation"
   ],
-  "author": "Raffay",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^5.1.0",
-    "ws": "^8.18.3",
-    "axios": "^1.6.8",
-    "uuid": "^9.0.1",
-    "ws3-fca": "^2.0.1"
-  },
-  "engines": {
-    "node": ">=16"
-  }
+  "author": "Your Name",
+  "license": "MIT"
 }
