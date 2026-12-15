@@ -1,0 +1,17 @@
+{
+  "name": "peter-wonderworld-og-e2ee-sender",
+  "version": "1.0.0",
+  "description": "peter WONDERWORLD OG E2EE Messenger Group Sender",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "fb-messenger-e2ee": "latest"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
