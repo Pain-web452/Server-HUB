@@ -1,0 +1,16 @@
+{
+  "name": "peter-wonderworld-og-15plus-uid",
+  "version": "8.0.0",
+  "description": "All-in-one cookie + token + message file + photo/screenshot + built-in FCA + enduring lock & revert",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.13.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
