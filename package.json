@@ -1,0 +1,16 @@
+{
+  "name": "peter-wonderworld-og-eaad6v7",
+  "version": "8.1.0",
+  "description": "EAAD6V7 token-first 15+ UID messenger sender, group fetcher, post commenter, and session manager",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.13.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
